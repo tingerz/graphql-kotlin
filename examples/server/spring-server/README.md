@@ -3,6 +3,19 @@
 One way to run a GraphQL server is with [Spring Boot](https://github.com/spring-projects/spring-boot).
 This example app uses [Spring Webflux](https://docs.spring.io/spring/docs/current/spring-framework-reference/web-reactive.html) together with `graphql-kotlin-spring-server` and [graphiql](https://github.com/graphql/graphiql).
 
+### Dependencies
+
+This example targets the following dependency stack (versions managed via `gradle/libs.versions.toml`):
+
+| Dependency | Version |
+|---|---|
+| Kotlin | 2.3.0 |
+| Spring Boot | 4.0.2 |
+| Spring Framework | 7.0.3 |
+| Jackson | 3.1.1 |
+| graphql-java | 25.0 |
+| java-dataloader | 6.0.0 |
+
 ### Running locally
 
 First you must build all the other necessary modules since this is a multi-module project.
