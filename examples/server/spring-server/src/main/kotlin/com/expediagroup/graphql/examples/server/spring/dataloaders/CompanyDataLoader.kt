@@ -18,9 +18,11 @@ package com.expediagroup.graphql.examples.server.spring.dataloaders
 
 import com.expediagroup.graphql.examples.server.spring.model.Company
 import com.expediagroup.graphql.dataloader.KotlinDataLoader
-import org.dataloader.DataLoaderFactory
-import org.springframework.stereotype.Component
 import graphql.GraphQLContext
+import org.dataloader.DataLoader
+import org.dataloader.DataLoaderFactory
+import org.dataloader.DataLoaderOptions
+import org.springframework.stereotype.Component
 import java.util.concurrent.CompletableFuture
 
 @Component
@@ -30,8 +32,11 @@ class CompanyDataLoader(private val service: CompanyService) : KotlinDataLoader<
     }
 
     override val dataLoaderName = name
-    override fun getDataLoader(graphQLContext: GraphQLContext) =
-        DataLoaderFactory.newDataLoader<Int, Company> { ids ->
-            CompletableFuture.supplyAsync { service.getCompanies(ids) }
-        }
+    override fun getDataLoader(graphQLContext: GraphQLContext): DataLoader<Int, Company> =
+        DataLoaderFactory.newDataLoader(
+            { keys: List<Int> ->
+                CompletableFuture.supplyAsync { service.getCompanies(keys) }
+            },
+            DataLoaderOptions.newOptions().build()
+        )
 }
