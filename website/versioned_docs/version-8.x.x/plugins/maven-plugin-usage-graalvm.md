@@ -158,7 +158,7 @@ values={[
         <!-- lib versions -->
         <ktor.version>2.2.4</ktor.version>
         <logback.version>1.4.7</logback.version>
-        <native-maven-plugin.version>0.9.21</native-maven-plugin.version>
+        <native-maven-plugin.version>1.1.0</native-maven-plugin.version>
     </properties>
 
     <dependencies>
@@ -416,7 +416,7 @@ values={[
         <graphql-kotlin.version>${latestGraphqlKotlinVersion}</graphql-kotlin.version>
         <!-- plugin versions -->
         <spring-boot.version>3.0.6</spring-boot.version>
-        <native-maven-plugin.version>0.9.21</native-maven-plugin.version>
+        <native-maven-plugin.version>1.1.0</native-maven-plugin.version>
     </properties>
 
     <dependencies>
